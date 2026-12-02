@@ -1,4 +1,17 @@
 
+
+
+
+
+
+
+
+
+
+
+貼り付けたテキスト（1）(20261202-050645).txt
+ドキュメント
+theme.cssの内容と、front.htmlの内容を共有します。貼り付けられるようにしてください。
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -163,6 +176,549 @@
 
     <div id="error-msg" class="error-message hidden"></div>
 </div>
+
+<script>
+
+    // 機種データベース
+    const database = {
+        ios: {
+            Apple: [
+                {
+                    name: "iPhone 13",
+                    url: "iphone13",
+                    isImplemented: true
+                },
+                {
+                    name: "iPhone 14",
+                    url: "iphone14",
+                    isImplemented: true
+                }
+            ]
+        },
+
+        android: {
+            Google: [
+                {
+                    name: "Google Pixel 8",
+                    url: "googlepixel8",
+                    isImplemented: false
+                },
+                {
+                    name: "Google Pixel 7",
+                    url: "googlepixel7",
+                    isImplemented: true
+                }
+            ],
+
+            Samsung: [
+                {
+                    name: "Galaxy S22",
+                    url: "galaxys22",
+                    isImplemented: true
+                },
+                {
+                    name: "Galaxy S23",
+                    url: "galaxys23",
+                    isImplemented: true
+                }
+            ]
+        }
+    };
+
+    let selectedOS = '';
+    let selectedMaker = '';
+
+    // STEP 1: OS選択
+    function selectOS(os, element) {
+        selectedOS = os;
+        selectedMaker = '';
+
+        element.parentNode
+            .querySelectorAll('.btn-select')
+            .forEach(b => b.classList.remove('active'));
+
+        element.classList.add('active');
+
+        const makerContainer =
+            document.getElementById('maker-buttons');
+
+        makerContainer.innerHTML = '';
+
+        const makers = Object.keys(database[os]);
+
+        makers.forEach(maker => {
+            const btn = document.createElement('button');
+
+            btn.className = 'btn-select';
+            btn.innerText = maker;
+            btn.onclick = () => selectMaker(maker, btn);
+
+            makerContainer.appendChild(btn);
+        });
+
+        document.getElementById('step-maker')
+            .classList.remove('hidden');
+
+        document.getElementById('step-device')
+            .classList.add('hidden');
+
+        document.getElementById('submit-btn')
+            .classList.add('hidden');
+
+        document.getElementById('error-msg')
+            .classList.add('hidden');
+    }
+
+    // STEP 2: メーカー選択
+    function selectMaker(maker, element) {
+        selectedMaker = maker;
+
+        document.querySelectorAll('#maker-buttons .btn-select')
+            .forEach(b => b.classList.remove('active'));
+
+        element.classList.add('active');
+
+        const deviceSelect =
+            document.getElementById('device-select');
+
+        deviceSelect.innerHTML =
+            '<option value="">-- 機種を選択してください --</option>';
+
+        const devices = database[selectedOS][maker];
+
+        devices.forEach(device => {
+            const opt = document.createElement('option');
+
+            opt.value = device.url;
+            opt.innerText = device.name;
+            opt.dataset.implemented = device.isImplemented;
+
+            deviceSelect.appendChild(opt);
+        });
+
+        document.getElementById('step-device')
+            .classList.remove('hidden');
+
+        document.getElementById('submit-btn')
+            .classList.add('hidden');
+
+        document.getElementById('error-msg')
+            .classList.add('hidden');
+    }
+
+    // STEP 3: 機種選択
+    function enableSubmit() {
+        const deviceSelect =
+            document.getElementById('device-select');
+
+        const submitBtn =
+            document.getElementById('submit-btn');
+
+        const errorMsg =
+            document.getElementById('error-msg');
+
+        errorMsg.classList.add('hidden');
+
+        if (deviceSelect.value) {
+            submitBtn.classList.remove('hidden');
+        } else {
+            submitBtn.classList.add('hidden');
+        }
+    }
+
+    // 交換手順ページへの遷移
+    function goToProcedure() {
+        const deviceSelect =
+            document.getElementById('device-select');
+
+        const deviceKey = deviceSelect.value;
+
+        const selectedOption =
+            deviceSelect.options[deviceSelect.selectedIndex];
+
+        const errorMsg =
+            document.getElementById('error-msg');
+
+        if (!deviceKey) {
+            return;
+        }
+
+        errorMsg.classList.add('hidden');
+
+        // Google Pixelシリーズ以外は
+        // すべてiPhone 14と同じページへ遷移
+        if (!deviceKey.startsWith('googlepixel')) {
+            window.location.href =
+                "apprentice.html?device=iphone14";
+            return;
+        }
+
+        // Google Pixelシリーズは従来どおり
+        if (selectedOption.dataset.implemented === "false") {
+            errorMsg.innerText =
+                "この機種の交換手順は見つかりませんでした。";
+
+            errorMsg.classList.remove('hidden');
+        } else {
+            window.location.href =
+                "apprentice.html?device=" +
+                encodeURIComponent(deviceKey);
+        }
+    }
+
+</script>
+
+</body>
+</html>
+…
+
+1m 9s考えました
+共有いただいた theme.css と front.html をもとに、そのままファイル全体をコピー＆ペーストできる修正版を作成しました。
+
+既存のコードは極力そのまま残し、依頼された2点のみを修正しています。部分的にコードを探して書き換える必要はありません。
+
+1. 修正済みのコード（完全版）
+theme.css
+
+工具名のダークモード表示を修正済み
+全コード収録・省略なし
+CSSファイルを直接ダウンロード⁠
+
+front.html
+
+責任範囲・免責事項を追加済み
+全コード収録・省略なし
+HTMLファイルを直接ダウンロード⁠
+
+修正済みファイルの一括ダウンロード（ZIP）⁠
+
+上記の2ファイルを収録
+2. GitHubでの貼り付け手順
+STEP 1　theme.cssを置き換える
+上記の theme.css のコピー用完成版を開く。
+
+Ctrl + A → Ctrl + C でコードをすべてコピーする。
+
+GitHubのtheme.css を開く。
+
+右上の鉛筆マークをクリックする。
+
+コード編集欄をクリックする。
+
+Ctrl + A で既存のコードをすべて選択する。
+
+Ctrl + V で修正版を貼り付ける。
+
+右上の「Commit changes...」をクリックする。
+
+コミットメッセージは以下でよいと思います。
+
+ダークモードで工具名が見えなくなる問題を修正
+STEP 2　front.htmlを置き換える
+次に、GitHubのfront.html を開いてください。
+
+先ほどとまったく同じ手順で、既存のコードをすべて選択し、修正済みの front.html に置き換えてください。
+
+コミットメッセージは以下で大丈夫です。
+
+トップページに責任範囲・免責事項を追加
+3. 修正した内容
+theme.css
+工具名の文字色に加えて、背景色と境界線の色も変更しました。
+
+修正前（イメージ）
+
+トルクスドライバー
+
+背景と文字がともに白くなる
+修正後（イメージ）
+
+トルクスドライバー
+
+暗い背景に白い文字で表示
+front.html
+Slackで指定された文章を追加しました。既存のサイトのデザインに合わせ、ライトモードとダークモードの両方に対応させています。
+
+修正後のプレビューイメージ
+ライト
+ダーク
+バッテリー交換ガイド
+あなたのデバイスに合った安全な交換手順をご案内します
+
+対象の機種を見つける
+STEP 1: OSを選択してください
+
+iOS (iPhone)
+
+Android
+
+責任範囲・免責事項
+本サイトは卒業研究の一環として制作したものであり、メーカー等とは関係ありません。バッテリー交換を含む分解・修理は、ご自身の責任で行ってください。作業には次のようなリスクがあります。
+
+・発熱・発火・破裂、およびそれに伴うやけどやけが
+
+・端末の故障、データの消失、防水性能の低下
+
+・メーカー保証や正規修理の対象外となる場合があること
+
+本サイトの内容は作成時点の情報であり、正確性・安全性を保証するものではありません。利用により生じた損害について、制作者は責任を負いかねます。作業に不安がある場合は、作業を行わず、メーカーや修理店へ依頼してください。
+
+ボタンを押すと配色を切り替えられます。
+4. 修正後の動作確認
+2つのファイルをコミットしたら、公開サイト（Vercel） を開き、Ctrl + F5 で再読み込みしてください。
+
+動作確認チェックリスト
+
+0 / 6
+
+ライトモードで工具名が読める
+
+ダークモードで工具名が読める
+
+トップページ下部に免責事項が表示される
+
+免責事項が両方のモードで読める
+
+従来どおり機種選択ができる
+
+スマートフォンでも正常に表示される
+5. 既存の機能について
+今回、以下のファイルや機能には手を加えていません。
+
+theme.js
+
+apprentice.html
+
+機種データベース
+
+交換手順ページへの遷移処理
+
+注意事項の確認機能
+
+その他のページの配色設定
+
+HTML・CSS・JavaScriptの構文チェックも実施済みです。ただし、実際の公開環境での動作確認はまだ行っていません。
+
+なお、共有された元のコードでは、Google Pixelシリーズ以外の機種を選択すると、すべてiPhone 14のページに遷移する仕様になっています。今回は依頼の範囲外なので変更していませんが、安全に関わるサイトであるため、一般公開前にはこの仕様が意図したものであるか確認してください。
+
+基本的には、作成した2つの完成版コードをGitHubに丸ごと貼り付けてコミットすれば、今回依頼された修正を反映できます。
+
+
+theme.css
+コード
+
+front.html
+HTML
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>バッテリー交換ガイド - 機種選択</title>
+    <link rel="icon" href="./images/favicon.ico" type="image/x-icon">
+
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f6f9;
+            color: #333;
+        }
+
+        header {
+            background-color: #1a252f;
+            color: #fff;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+        }
+
+        .step-section {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .btn-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .btn-select {
+            padding: 15px;
+            border: 2px solid #ddd;
+            background: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.2s;
+            text-align: center;
+        }
+
+        .btn-select:hover {
+            border-color: #3498db;
+            background-color: #f7fafd;
+        }
+
+        .btn-select.active {
+            border-color: #3498db;
+            background-color: #3498db;
+            color: #fff;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            background-color: #fff;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #2ecc71;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            background-color: #27ae60;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        /* 責任範囲・免責事項 */
+        .disclaimer {
+            box-sizing: border-box;
+            width: calc(100% - 32px);
+            max-width: 640px;
+            margin: 30px auto 90px;
+            padding: 24px;
+            font-size: 14px;
+            line-height: 1.8;
+            border-left: 4px solid #d97706;
+            overflow-wrap: anywhere;
+        }
+
+        .disclaimer h2 {
+            font-size: 18px;
+            margin-top: 0;
+            text-align: left;
+        }
+
+        .disclaimer ul {
+            padding-left: 22px;
+        }
+
+        .disclaimer li {
+            margin-bottom: 8px;
+        }
+
+        .disclaimer p:last-child {
+            margin-bottom: 0;
+        }
+    </style>
+    <!-- 全ページ共通：配色とテーマ切替 -->
+    <script src="./theme.js"></script>
+    <link rel="stylesheet" href="./theme.css">
+</head>
+
+<body>
+
+<header>
+    <h1>バッテリー交換ガイド</h1>
+    <p>あなたのデバイスに合った安全な交換手順をご案内します</p>
+</header>
+
+<div class="container">
+    <h2>対象の機種を見つける</h2>
+
+    <div class="step-section">
+        <label>STEP 1: OSを選択してください</label>
+        <div class="btn-group">
+            <button class="btn-select" onclick="selectOS('ios', this)">
+                iOS (iPhone)
+            </button>
+            <button class="btn-select" onclick="selectOS('android', this)">
+                Android
+            </button>
+        </div>
+    </div>
+
+    <div id="step-maker" class="step-section hidden">
+        <label>STEP 2: メーカーを選択してください</label>
+        <div id="maker-buttons" class="btn-group"></div>
+    </div>
+
+    <div id="step-device" class="step-section hidden">
+        <label>STEP 3: 機種名を選択してください</label>
+        <select id="device-select" onchange="enableSubmit()">
+            <option value="">-- 機種を選択してください --</option>
+        </select>
+    </div>
+
+    <button id="submit-btn"
+            class="submit-btn hidden"
+            onclick="goToProcedure()">
+        この機種の交換手順を見る
+    </button>
+
+    <div id="error-msg" class="error-message hidden"></div>
+</div>
+
+<!-- 責任範囲・免責事項 -->
+<section class="container disclaimer" aria-labelledby="disclaimer-title">
+    <h2 id="disclaimer-title">責任範囲・免責事項</h2>
+
+    <p>本サイトは卒業研究の一環として制作したものであり、メーカー等とは関係ありません。バッテリー交換を含む分解・修理は、ご自身の責任で行ってください。作業には次のようなリスクがあります。</p>
+
+    <ul>
+        <li>発熱・発火・破裂、およびそれに伴うやけどやけが</li>
+        <li>端末の故障、データの消失、防水性能の低下</li>
+        <li>メーカー保証や正規修理の対象外となる場合があること</li>
+    </ul>
+
+    <p>本サイトの内容は作成時点の情報であり、正確性・安全性を保証するものではありません。利用により生じた損害について、制作者は責任を負いかねます。作業に不安がある場合は、作業を行わず、メーカーや修理店へ依頼してください。</p>
+</section>
 
 <script>
 
