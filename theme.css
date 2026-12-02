@@ -1,3 +1,15 @@
+
+
+
+
+
+
+
+
+
+
+
+
 /*
  * 全ページ共通テーマ（各ページの元の<style>の後に読み込まれる）。
  * ダーク表示を基準に、元からライトだったfront / apprenticeのみダーク用の上書きを定義。
@@ -66,7 +78,11 @@ html[data-page="apprentice"][data-theme="dark"] h1 { color: #f8fafc; }
 html[data-page="apprentice"][data-theme="dark"] .meta-item { background: #2c3f5f; }
 html[data-page="apprentice"][data-theme="dark"] .warning-box ul { color: #fde68a; }
 html[data-page="apprentice"][data-theme="dark"] .tool-card { background: #253750; border-color: #475569; }
-html[data-page="apprentice"][data-theme="dark"] .tool-name { color: #f8fafc; }
+html[data-page="apprentice"][data-theme="dark"] .tool-name {
+  color: #f8fafc;
+  background: #253750;
+  border-top-color: #475569;
+}
 html[data-page="apprentice"][data-theme="dark"] .tool-image-placeholder { background: #334155; }
 html[data-page="apprentice"][data-theme="dark"] .modal-content { background: #1e293b; }
 
@@ -245,3 +261,7 @@ html[data-page="experiment"][data-theme="light"] .checkbox-wrapper:hover { color
 html[data-page="experiment"][data-theme="light"] .btn-reset { color: #b91c1c; }
 html[data-page="experiment"][data-theme="light"] .btn-next { background: #e2e8f0; color: #64748b; border-color: #cbd5e1; }
 html[data-page="experiment"][data-theme="light"] .btn-next.ready { background: linear-gradient(135deg,#047857,#059669); color: #fff; }
+
+
+
+
