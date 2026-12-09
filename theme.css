@@ -314,9 +314,6 @@ html[data-page="replacement_procedure"] .step-card {
   font-size: 14px;
   line-height: 1.5;
   color: #555;
-    background: var(--theme-toggle-bg);
-    color: var(--theme-toggle-text);
-    border: 1px solid var(--theme-toggle-border);
 }
 
 .breadcrumb li {
@@ -346,6 +343,9 @@ html[data-page="replacement_procedure"] .step-card {
 .breadcrumb li[aria-current="page"] {
   font-weight: bold;
   color: #ffffff;
+      background: var(--theme-toggle-bg);
+    color: var(--theme-toggle-text);
+    border: 1px solid var(--theme-toggle-border);
 }
 
 /* スマホ表示（600px以下）は1行で横スクロールさせる場合 */
