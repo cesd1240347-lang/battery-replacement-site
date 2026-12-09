@@ -8,11 +8,23 @@ html[data-theme="dark"] {
   --theme-toggle-bg: #1e293b;
   --theme-toggle-text: #f8fafc;
   --theme-toggle-border: #64748b;
+
+  /* パンくずリスト用（ダークモード） */
+  --breadcrumb-text: #cbd5e1;
+  --breadcrumb-sep: #94a3b8;
+  --breadcrumb-link: #60a5fa;
+  --breadcrumb-current: #f8fafc;
 }
 html[data-theme="light"] {
   --theme-toggle-bg: #ffffff;
   --theme-toggle-text: #0f172a;
   --theme-toggle-border: #94a3b8;
+
+  /* パンくずリスト用（ライトモード） */
+  --breadcrumb-text: #475569;
+  --breadcrumb-sep: #94a3b8;
+  --breadcrumb-link: #0369a1;
+  --breadcrumb-current: #0f172a;
 }
 html { color-scheme: dark; }
 html[data-theme="light"] { color-scheme: light; }
