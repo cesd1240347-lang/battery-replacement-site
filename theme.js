@@ -64,3 +64,75 @@
     if (event.key === STORAGE_KEY) applyTheme(readStoredTheme(), false);
   });
 })();
+
+// 全ページ共通：戻るボタン
+(function () {
+    function mountBackButton() {
+        const page =
+            document.documentElement.dataset.page;
+
+        // トップページと既に戻るボタンがある詳細ページは除外
+        if (
+            page === 'front' ||
+            page === 'lithium-ion_battery'
+        ) return;
+
+        const device =
+            new URLSearchParams(location.search).get('device');
+
+        const query = device
+            ? '?device=' + encodeURIComponent(device)
+            : '';
+
+        // 履歴が利用できない場合の戻り先
+        const fallback = {
+            apprentice: 'front.html',
+            apprentice2: 'front.html',
+            caution: device
+                ? 'apprentice.html' + query
+                : 'front.html',
+            replacement_procedure: 'caution.html' + query,
+            troubleshooting: 'replacement_procedure.html' + query,
+            emergency: 'front.html',
+            experiment: 'front.html'
+        };
+
+        const button = document.createElement('a');
+
+        button.className = 'site-back-button';
+        button.textContent = '← 前のページに戻る';
+        button.href = fallback[page] || 'front.html';
+
+        button.addEventListener('click', function (event) {
+            if (!document.referrer) return;
+
+            const previous = new URL(document.referrer);
+            const sameDirectory =
+                new URL('.', previous).href ===
+                new URL('.', location.href).href;
+
+            if (sameDirectory && history.length > 1) {
+                event.preventDefault();
+                history.back();
+            }
+        });
+
+        const nav = document.createElement('nav');
+        nav.className = 'site-back-nav';
+        nav.appendChild(button);
+
+        document.body.prepend(nav);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener(
+            'DOMContentLoaded',
+            mountBackButton
+        );
+    } else {
+        mountBackButton();
+    }
+})();
+
+
+
