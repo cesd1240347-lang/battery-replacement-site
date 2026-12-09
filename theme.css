@@ -313,7 +313,7 @@ html[data-page="replacement_procedure"] .step-card {
   padding: 10px 0;
   font-size: 14px;
   line-height: 1.5;
-  color: #555;
+  color: var(--breadcrumb-text);
 }
 
 .breadcrumb li {
@@ -325,14 +325,15 @@ html[data-page="replacement_procedure"] .step-card {
 .breadcrumb li + li::before {
   content: ">";
   margin: 0 8px;
-  color: #999;
+  color: var(--breadcrumb-sep);
   font-size: 12px;
 }
 
 /* リンク（過去のページ）の装飾 */
 .breadcrumb a {
-  color: #0066cc;
+  color: var(--breadcrumb-link);
   text-decoration: none;
+  transition: color 0.2s;
 }
 
 .breadcrumb a:hover {
@@ -341,19 +342,9 @@ html[data-page="replacement_procedure"] .step-card {
 
 /* 現在地（最後の項目）の強調 */
 .breadcrumb li[aria-current="page"] {
-  font-weight: 700;
+  font-weight: bold;
   color: var(--breadcrumb-current);
+  transition: color 0.2s;
 }
-
-/* スマホ表示（600px以下）は1行で横スクロールさせる場合 */
-@media (max-width: 600px) {
-  .breadcrumb {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    white-space: nowrap;
-    -webkit-overflow-scrolling: touch;
-  }
-}
-
 
 
