@@ -341,8 +341,8 @@ html[data-page="replacement_procedure"] .step-card {
 
 /* 現在地（最後の項目）の強調 */
 .breadcrumb li[aria-current="page"] {
-  font-weight: bold;
-  color: #ffffff;
+  font-weight: 700;
+  color: var(--breadcrumb-current);
 }
 
 /* スマホ表示（600px以下）は1行で横スクロールさせる場合 */
