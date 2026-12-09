@@ -303,6 +303,57 @@ html[data-page="replacement_procedure"] .step-card {
     scroll-margin-top: 230px;
 }
 
+/*パンくずリスト*/
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap; /* PCでは画面端で自然に折り返す */
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 10px 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #555;
+}
+
+.breadcrumb li {
+  display: flex;
+  align-items: center;
+}
+
+/* 2番目以降の項目の前に区切り記号「>」を入れる */
+.breadcrumb li + li::before {
+  content: ">";
+  margin: 0 8px;
+  color: #999;
+  font-size: 12px;
+}
+
+/* リンク（過去のページ）の装飾 */
+.breadcrumb a {
+  color: #0066cc;
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* 現在地（最後の項目）の強調 */
+.breadcrumb li[aria-current="page"] {
+  font-weight: bold;
+  color: #ffffff;
+}
+
+/* スマホ表示（600px以下）は1行で横スクロールさせる場合 */
+@media (max-width: 600px) {
+  .breadcrumb {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+}
 
 
 
