@@ -134,5 +134,22 @@
     }
 })();
 
+// theme.js の末尾に追加
+window.addEventListener('DOMContentLoaded', () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const deviceKey = urlParams.get('device');
 
+    if (deviceKey) {
+        // パンくずリスト（.breadcrumb）内のすべてのリンク（aタグ）を対象にする
+        const breadcrumbLinks = document.querySelectorAll('.breadcrumb a');
+        breadcrumbLinks.forEach(link => {
+            const href = link.getAttribute('href');
+            // 機種選択（front.html）以外のリンクで、まだ ?device= が付いていない場合に付与
+            if (href && !href.startsWith('front.html') && !href.includes('device=')) {
+                const separator = href.includes('?') ? '&' : '?';
+                link.setAttribute('href', `${href}${separator}device=${encodeURIComponent(deviceKey)}`);
+            }
+        });
+    }
+});
 
