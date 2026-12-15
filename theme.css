@@ -362,11 +362,11 @@ html[data-page="replacement_procedure"] .step-card {
 /* パンくずリストの下の余白を小さくする */
 nav[aria-label="パンくずリスト"],
 .breadcrumb {
-    margin-bottom: 8px !important;
+    margin-bottom: 0px !important;
     padding-bottom: 0 !important;
 }
 
 /* 「分解前の準備」の枠の上の余白を小さくする */
 .container {
-    margin-top: 8px !important;
+    margin-top: 0px !important;
 }
