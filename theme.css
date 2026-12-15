@@ -86,6 +86,9 @@ html[data-page="apprentice"][data-theme="dark"] .tool-name {
 }
 html[data-page="apprentice"][data-theme="dark"] .tool-image-placeholder { background: #334155; }
 html[data-page="apprentice"][data-theme="dark"] .modal-content { background: #1e293b; }
+/* theme.css の該当箇所（75行目付近）に追記 */
+html[data-page="apprentice"][data-theme="dark"] .tools-box .section-title { color: #fcd34d; }
+html[data-page="apprentice"][data-theme="dark"] .tools-box p { color: #fde68a; }
 
 /* -- apprentice2.html：元のダーク版をライトに戻す -- */
 html[data-page="apprentice2"][data-theme="light"] {
