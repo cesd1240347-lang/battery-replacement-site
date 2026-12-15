@@ -359,6 +359,34 @@
             .modal-content { padding: 16px; width: 90%; }
             .modal-close { top: -10px; right: -10px; width: 30px; height: 30px; font-size: 18px; }
         }
+
+        /* 必要な工具・用意するものエリア（重要注意事項と同じ黄色い背景） */
+        .tools-box {
+            background-color: var(--warning-bg);
+            border-left: 5px solid var(--warning-border);
+            padding: 24px;
+            border-radius: 8px;
+            margin-bottom: 35px;
+        }
+
+        /* ボックス内の見出しの上余白をなくし、文字色を合わせる場合 */
+        .tools-box .section-title {
+            margin-top: 0;
+            color: var(--warning-text); /* 元の黒字のままが良い場合はこの行を削除してください */
+        }
+
+        /* ボックス内の説明文の文字色調整 */
+        .tools-box p {
+            color: #78350f;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        /* ボックス内の工具グリッドの下余白調整 */
+        .tools-box .tools-grid {
+            margin-bottom: 0;
+        }
+        
     </style>
     <!-- 全ページ共通：配色とテーマ切替 -->
     <script src="./theme.js"></script>
@@ -394,9 +422,13 @@
             <ul id="list-warnings"></ul>
         </div>
 
-        <div class="section-title">🛠️ 必要な工具・用意するもの</div>
-                    <span style="font-size: 16px; color: var(--text-main); font-weight: bold;">工具や交換用のバッテリーはamazonなどの通販サイトなどで購入できます。また、バッテリーと工具がセットで販売されているものもあるので、そちらをお勧めします。</span>
-        <div class="tools-grid" id="tools-container"></div>
+        <!-- ここから追加（囲む） -->
+        <div class="tools-box">
+            <div class="section-title">🛠️ 必要な工具・用意するもの</div>
+            <p>工具や交換用のバッテリーはamazonなどの通販サイトなどで購入できます。また、バッテリーと工具がセットで販売されているものもあるので、そちらをお勧めします。</p>
+            <div class="tools-grid" id="tools-container"></div>
+        </div>
+        <!-- ここまで -->
 
         <div class="action-area">
             <a href="#" id="next-page-btn" class="btn-next">注意点を確認して手順へ進む →</a>
